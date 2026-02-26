@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>もも農園 | 自然の恵みをあなたへ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --peach: #F2A07B;
+    --peach-light: #FCDACB;
+    --peach-pale: #FFF5F0;
+    --peach-deep: #D4725C;
+    --leaf: #5A7A4A;
+    --leaf-light: #8BAF6E;
+    --cream: #FFFBF5;
+    --bark: #6B4C3B;
+    --bark-light: #8C6B58;
+    --text: #3D2B22;
+    --text-light: #7A6459;
+    --gold: #C4A35A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #FCEEE5 0%, #FDE8D8 30%, #F9D4BE 60%, #F2C4A8 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 600px at 15% 20%, rgba(138,175,110,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 400px at 80% 70%, rgba(242,160,123,0.2) 0%, transparent 70%),
+      radial-gradient(ellipse 300px 300px at 50% 90%, rgba(196,163,90,0.1) 0%, transparent 70%);
+  }
+
+  .hero-petals { position: absolute; inset: 0; pointer-events: none; }
+
+  .petal {
+    position: absolute;
+    width: 20px;
+    height: 16px;
+    background: radial-gradient(ellipse at 40% 40%, #FFD4C2, #FCBFA8);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0;
+    animation: petalFall linear infinite;
+  }
+
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+  }
+
+  .petal:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; width: 18px; height: 14px; }
+  .petal:nth-child(2) { left: 25%; animation-duration: 10s; animation-delay: 2s; width: 14px; height: 11px; }
+  .petal:nth-child(3) { left: 40%; animation-duration: 9s; animation-delay: 4s; width: 22px; height: 18px; }
+  .petal:nth-child(4) { left: 60%; animation-duration: 11s; animation-delay: 1s; width: 16px; height: 13px; }
+  .petal:nth-child(5) { left: 75%; animation-duration: 8.5s; animation-delay: 3s; width: 20px; height: 16px; }
+  .petal:nth-child(6) { left: 90%; animation-duration: 9.5s; animation-delay: 5s; width: 15px; height: 12px; }
+  .petal:nth-child(7) { left: 5%; animation-duration: 12s; animation-delay: 6s; width: 12px; height: 10px; }
+  .petal:nth-child(8) { left: 50%; animation-duration: 7.5s; animation-delay: 3.5s; width: 18px; height: 15px; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-logo { display: inline-block; margin-bottom: 1.5rem; }
+
+  .hero-logo .peach-icon {
+    width: 100px;
+    height: 100px;
+    animation: gentleBounce 3s ease-in-out infinite;
+  }
+
+  @keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--bark);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s ease forwards;
+  }
+
+  .hero .subtitle {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--bark-light);
+    letter-spacing: 0.3em;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s ease forwards;
+  }
+
+  .hero .tagline {
+    margin-top: 2rem;
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    color: var(--text-light);
+    line-height: 2;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s ease forwards;
+  }
+
+  .hero .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--bark-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s ease forwards;
+  }
+
+  .scroll-hint .arrow {
+    width: 1px;
+    height: 40px;
+    background: var(--bark-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-hint .arrow::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 0;
+    width: 1px;
+    height: 40px;
+    background: var(--peach-deep);
+    animation: scrollArrow 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scrollArrow { 0% { top: -40px; } 100% { top: 40px; } }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(255,251,245,0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(107,76,59,0.08);
+    padding: 0.7rem 2rem;
+  }
+
+  .nav-brand {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--bark);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--bark-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--peach);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--peach-deep); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 6rem 2rem; }
+
+  .section-label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--peach-deep);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 600;
+    color: var(--bark);
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .section-desc {
+    text-align: center;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+    line-height: 2;
+    font-size: 0.95rem;
+  }
+
+  /* ===== ABOUT ===== */
+  .about { background: white; position: relative; }
+
+  .about::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--peach-light), transparent);
+  }
+
+  .about-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-image {
+    aspect-ratio: 4/5;
+    border-radius: 200px 200px 20px 20px;
+    background: linear-gradient(135deg, #F9D9C0, #F2C4A8, #E8AB8D);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-image .peach-big { width: 180px; height: 180px; opacity: 0.9; }
+
+  .about-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(232,171,141,0.3));
+  }
+
+  .about-text h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.6rem;
+    color: var(--bark);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+  .about-text p {
+    color: var(--text-light);
+    line-height: 2.2;
+    font-size: 0.92rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--peach-light);
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--peach-deep);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products { background: var(--peach-pale); position: relative; }
+
+  .products::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, white, var(--peach-pale));
+  }
+
+  .products-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(212,114,92,0.12);
+  }
+
+  .product-img {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-card:nth-child(1) .product-img { background: linear-gradient(135deg, #FFE8D6, #FCDACB); }
+  .product-card:nth-child(2) .product-img { background: linear-gradient(135deg, #FFD6C0, #F9C4A8); }
+  .product-card:nth-child(3) .product-img { background: linear-gradient(135deg, #F9E0D0, #F2D0BC); }
+
+  .product-emoji {
+    font-size: 4.5rem;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-emoji { transform: scale(1.15) rotate(-5deg); }
+
+  .product-info { padding: 1.5rem; text-align: center; }
+
+  .product-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--leaf);
+    background: rgba(90,122,74,0.08);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+
+  .product-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 0.4rem;
+  }
+
+  .product-desc {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .product-price {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    color: var(--peach-deep);
+    font-weight: 600;
+  }
+
+  .product-price span {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-light);
+  }
+
+  /* ===== COMMITMENT ===== */
+  .commitment { background: white; }
+
+  .commitment-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .commit-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    transition: background 0.3s;
+  }
+
+  .commit-card:hover { background: var(--peach-pale); }
+
+  .commit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+
+  .commit-card:hover .commit-icon { transform: scale(1.2); }
+
+  .commit-card h4 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.1rem;
+    color: var(--bark);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .commit-card p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 2;
+  }
+
+  /* ===== SEASON ===== */
+  .season {
+    background: linear-gradient(170deg, var(--cream) 0%, #F5EBE0 100%);
+  }
+
+  .season-timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .season-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--peach-light), var(--peach), var(--peach-deep), var(--leaf-light));
+  }
+
+  .season-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .season-item:nth-child(odd) { flex-direction: row; }
+  .season-item:nth-child(even) { flex-direction: row-reverse; }
+
+  .season-content {
+    width: 45%;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(107,76,59,0.06);
+    transition: transform 0.3s ease;
+  }
+
+  .season-content:hover { transform: translateY(-4px); }
+
+  .season-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--peach);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--peach-light);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .season-spacer { width: 45%; }
+
+  .season-month {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--peach-deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .season-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 0.5rem;
+  }
+
+  .season-text {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.9;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    background: var(--bark);
+    color: var(--peach-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 500px 500px at 20% 80%, rgba(242,160,123,0.08), transparent),
+      radial-gradient(ellipse 400px 400px at 80% 20%, rgba(196,163,90,0.06), transparent);
+  }
+
+  .contact .section-label { color: var(--gold); }
+  .contact .section-title { color: var(--peach-light); }
+  .contact .section-desc { color: rgba(252,218,203,0.6); }
+
+  .contact-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(242,160,123,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .info-value {
+    font-size: 0.9rem;
+    color: var(--peach-light);
+    line-height: 1.8;
+  }
+
+  .contact-map {
+    background: rgba(255,255,255,0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(242,160,123,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+  }
+
+  .map-placeholder {
+    text-align: center;
+    color: rgba(252,218,203,0.4);
+  }
+
+  .map-placeholder .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .map-placeholder p { font-size: 0.8rem; letter-spacing: 0.1em; }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    padding: 1rem 2.2rem;
+    background: linear-gradient(135deg, var(--peach), var(--peach-deep));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212,114,92,0.3);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #3D2B22;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(242,160,123,0.2), transparent);
+  }
+
+  .footer-brand {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.1rem;
+    color: var(--peach-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(252,218,203,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .about-image {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .commitment-grid {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .season-timeline::before { left: 20px; }
+
+    .season-item,
+    .season-item:nth-child(even) {
+      flex-direction: row;
+    }
+
+    .season-content { width: calc(100% - 50px); margin-left: 50px; }
+    .season-spacer { display: none; }
+    .season-dot { left: 20px; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-brand">もも農園</a>
+  <ul class="nav-links">
+    <li><a href="#about">わたしたちについて</a></li>
+    <li><a href="#products">商品</a></li>
+    <li><a href="#commitment">こだわり</a></li>
+    <li><a href="#season">旬のカレンダー</a></li>
+    <li><a href="#contact">アクセス</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-petals">
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-logo">
+      <svg class="peach-icon" viewBox="0 0 100 100" fill="none">
+        <ellipse cx="42" cy="58" rx="30" ry="32" fill="#F2A07B"/>
+        <ellipse cx="58" cy="58" rx="30" ry="32" fill="#E8956E"/>
+        <ellipse cx="50" cy="56" rx="8" ry="32" fill="#F2A07B" opacity="0.5"/>
+        <path d="M50 26 C50 26, 55 10, 68 8" stroke="#5A7A4A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="65" cy="12" rx="12" ry="7" fill="#8BAF6E" transform="rotate(-25 65 12)"/>
+        <ellipse cx="70" cy="15" rx="10" ry="5.5" fill="#5A7A4A" transform="rotate(-15 70 15)" opacity="0.6"/>
+        <ellipse cx="35" cy="48" rx="6" ry="10" fill="white" opacity="0.12"/>
+      </svg>
+    </div>
+    <h1>もも農園</h1>
+    <p class="subtitle">自然の恵みをあなたへ</p>
+    <p class="tagline">山梨の豊かな大地で育まれた<br>甘くてみずみずしい桃をお届けします</p>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label fade-in">ABOUT US</div>
+  <div class="section-title fade-in">三代続く、桃づくりへの想い</div>
+  <div class="section-desc fade-in">私たちは山梨県笛吹市で、祖父の代から70年以上にわたり桃を育て続けています。</div>
+  <div class="about-grid">
+    <div class="about-image fade-in">
+      <svg class="peach-big" viewBox="0 0 100 100" fill="none">
+        <ellipse cx="42" cy="55" rx="32" ry="35" fill="#F2A07B"/>
+        <ellipse cx="58" cy="55" rx="32" ry="35" fill="#E8956E"/>
+        <ellipse cx="50" cy="53" rx="9" ry="35" fill="#F2A07B" opacity="0.5"/>
+        <path d="M50 20 C50 20, 56 6, 72 4" stroke="#5A7A4A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="68" cy="9" rx="14" ry="8" fill="#8BAF6E" transform="rotate(-25 68 9)"/>
+        <ellipse cx="34" cy="44" rx="7" ry="12" fill="white" opacity="0.15"/>
+      </svg>
+    </div>
+    <div class="about-text fade-in">
+      <h3>一つひとつ、<br>手間を惜しまず。</h3>
+      <p>もも農園では、化学肥料に頼らない土づくりから始めています。太陽の光をたっぷり浴び、清らかな水で育った桃は、果肉がきめ細かく、口に入れた瞬間にとろけるような甘さが広がります。</p>
+      <p>一本一本の木と向き合い、一玉一玉を丁寧に育てる。それが私たちの変わらぬ想いです。</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">70<span style="font-size:1rem">年+</span></div>
+          <div class="stat-label">栽培の歴史</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">品種を栽培</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">世代の想い</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label fade-in">PRODUCTS</div>
+  <div class="section-title fade-in">旬の贈りもの</div>
+  <div class="section-desc fade-in">大切な方への贈り物に、ご家庭用に。<br>もも農園の自慢の桃をお届けします。</div>
+  <div class="products-grid">
+    <div class="product-card fade-in">
+      <div class="product-img"><span class="product-emoji">🍑</span></div>
+      <div class="product-info">
+        <span class="product-badge">期間限定</span>
+        <div class="product-name">特選 白桃ギフト</div>
+        <div class="product-desc">厳選した大玉の白桃を<br>美しい化粧箱に詰めました</div>
+        <div class="product-price">¥5,800 <span>（税込・送料別）</span></div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <div class="product-img"><span class="product-emoji">🎁</span></div>
+      <div class="product-info">
+        <span class="product-badge">人気No.1</span>
+        <div class="product-name">おまかせ旬セット</div>
+        <div class="product-desc">その時期いちばん美味しい品種を<br>農園主がお選びします</div>
+        <div class="product-price">¥3,800 <span>（税込・送料別）</span></div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <div class="product-img"><span class="product-emoji">🫙</span></div>
+      <div class="product-info">
+        <span class="product-badge">通年販売</span>
+        <div class="product-name">もも農園の桃ジャム</div>
+        <div class="product-desc">完熟桃をじっくり煮詰めた<br>手づくりの無添加ジャム</div>
+        <div class="product-price">¥1,200 <span>（税込・送料別）</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITMENT -->
+<section class="commitment" id="commitment">
+  <div class="section-label fade-in">OUR PROMISE</div>
+  <div class="section-title fade-in">もも農園のこだわり</div>
+  <div class="section-desc fade-in">美味しい桃をお届けするために、<br>私たちが大切にしていること。</div>
+  <div class="commitment-grid">
+    <div class="commit-card fade-in">
+      <div class="commit-icon">🌱</div>
+      <h4>土づくりから</h4>
+      <p>有機質肥料を中心とした土づくりで、桃の木が本来持つ力を最大限に引き出します。</p>
+    </div>
+    <div class="commit-card fade-in">
+      <div class="commit-icon">☀️</div>
+      <h4>完熟収穫</h4>
+      <p>木の上で十分に熟すまで待ち、糖度が最も高まったタイミングで一つずつ手摘みします。</p>
+    </div>
+    <div class="commit-card fade-in">
+      <div class="commit-icon">📦</div>
+      <h4>採れたて直送</h4>
+      <p>朝採りの桃をその日のうちに箱詰め。鮮度を保ったまま産地直送でお届けします。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEASON -->
+<section class="season" id="season">
+  <div class="section-label fade-in">SEASON CALENDAR</div>
+  <div class="section-title fade-in">旬のカレンダー</div>
+  <div class="section-desc fade-in">品種ごとに異なる旬の時期。<br>それぞれの味わいをお楽しみください。</div>
+  <div class="season-timeline">
+    <div class="season-item fade-in">
+      <div class="season-content">
+        <div class="season-month">6月下旬〜7月上旬</div>
+        <div class="season-name">ちよひめ・日川白鳳</div>
+        <div class="season-text">シーズン最初の桃。さわやかな甘さとほどよい酸味が特徴です。</div>
+      </div>
+      <div class="season-dot"></div>
+      <div class="season-spacer"></div>
+    </div>
+    <div class="season-item fade-in">
+      <div class="season-content">
+        <div class="season-month">7月中旬〜7月下旬</div>
+        <div class="season-name">白鳳・浅間白桃</div>
+        <div class="season-text">ジューシーで果汁たっぷり。桃の季節の始まりを告げる代表品種。</div>
+      </div>
+      <div class="season-dot"></div>
+      <div class="season-spacer"></div>
+    </div>
+    <div class="season-item fade-in">
+      <div class="season-content">
+        <div class="season-month">8月上旬〜8月中旬</div>
+        <div class="season-name">川中島白桃</div>
+        <div class="season-text">しっかりとした果肉と濃厚な甘み。贈答品としても大変人気です。</div>
+      </div>
+      <div class="season-dot"></div>
+      <div class="season-spacer"></div>
+    </div>
+    <div class="season-item fade-in">
+      <div class="season-content">
+        <div class="season-month">8月下旬〜9月上旬</div>
+        <div class="season-name">さくら・幸茜</div>
+        <div class="season-text">晩生品種ならではの凝縮された甘さ。シーズンの締めくくりに。</div>
+      </div>
+      <div class="season-dot"></div>
+      <div class="season-spacer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label fade-in">ACCESS & CONTACT</div>
+  <div class="section-title fade-in">農園のご案内</div>
+  <div class="section-desc fade-in">ご注文・ご質問はお気軽にお問い合わせください。</div>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">所在地</div>
+          <div class="info-value">〒405-0000<br>山梨県笛吹市一宮町〇〇 1234番地</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">お電話</div>
+          <div class="info-value">0553-00-0000<br>受付 9:00〜17:00（不定休）</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="info-label">メール</div>
+          <div class="info-value">info@momo-nouen.example.jp</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🚗</div>
+        <div>
+          <div class="info-label">アクセス</div>
+          <div class="info-value">中央道 一宮御坂ICより車で約10分<br>JR石和温泉駅よりタクシーで約15分</div>
+        </div>
+      </div>
+      <a href="#" class="cta-btn">ご注文・お問い合わせ <span>→</span></a>
+    </div>
+    <div class="contact-map fade-in">
+      <div class="map-placeholder">
+        <div class="icon">🗾</div>
+        <p>山梨県笛吹市</p>
+        <p style="margin-top:0.5rem; font-size:0.7rem;">Google Mapsで開く →</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">もも農園</div>
+  <div class="footer-copy">&copy; 2026 もも農園 All Rights Reserved.</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
